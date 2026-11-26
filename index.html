@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lay out loading, pickup, and parking segments along a block and spot gaps or overages on a scaled strip.">
+  <title>Curb Use Strip Planner</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<main>
+  <div class="heading">
+    <div><h1>Curb Use Strip Planner</h1><p>Lay out loading, pickup, and parking segments along a block and spot gaps or overages on a scaled strip.</p></div>
+    <a href="https://github.com/netcodermike/curb-use-strip-planner">Project source ↗</a>
+  </div>
+  <div class="workspace">
+    <section class="panel stage" aria-label="Project workspace">
+      <svg id="curb-strip" viewBox="0 0 760 152" class="lab-plot" role="img" aria-label="Scaled curb segment strip"></svg>
+           <p id="reading" role="status"></p>
+           <table class="data-table">
+             <thead><tr><th scope="col">Use</th><th scope="col">Start (ft)</th><th scope="col">End (ft)</th><th scope="col">Length (ft)</th></tr></thead>
+             <tbody id="curb-rows"></tbody>
+           </table>
+    </section>
+    <section class="panel controls" aria-label="Controls">
+      <form id="curb-form">
+          <label for="frontage">Block frontage (ft)<input id="frontage" name="frontage" type="number" min="0.01" max="5000" step="any" value="200" required></label>
+          <label for="segments">Segments in order<textarea id="segments" name="segments" rows="6" required>Loading,40
+Pickup,25
+Bike corral,18
+Short stay,75</textarea></label>
+          <p>Enter a name and length in feet on each line, separated by a comma.</p>
+          <button type="submit">Draw layout</button>
+        </form>
+    </section>
+  </div>
+</main>
+</body>
+</html>
